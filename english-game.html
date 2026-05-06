@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Can I Game</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 50px; }
+    input { font-size: 20px; }
+    button { font-size: 18px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<h2 id="question"></h2>
+
+<input type="text" id="answer" placeholder="Type your answer">
+<br>
+<button onclick="checkAnswer()">Check</button>
+
+<p id="result"></p>
+
+<script>
+const quiz = [
+  { q: "Can I borrow your pen?", a: ["yes you can", "sure you can"] },
+  { q: "Can I touch this?", a: ["yes you can", "sure you can"] },
+  { q: "Can I take a picture?", a: ["yes you can", "sure you can"] },
+  { q: "Can I drink some juice?", a: ["yes you can", "sure you can"] },
+  { q: "Can I go to the restroom?", a: ["yes you can", "sure you can"] },
+  { q: "Can I sit here?", a: ["yes you can", "sure you can"] },
+  { q: "Can I borrow an umbrella?", a: ["no problem", "sure you can"] },
+  { q: "Can I bring my dog?", a: ["sorry you can't", "no you can't"] },
+  { q: "Can I eat food here?", a: ["sorry you can't", "you can't eat food here"] },
+  { q: "Can I watch a video?", a: ["use your headphones", "yes you can"] }
+];
+
+let current = 0;
+
+function showQuestion() {
+  document.getElementById("question").innerText = quiz[current].q;
+}
+
+function checkAnswer() {
+  let user = document.getElementById("answer").value.toLowerCase();
+  let answers = quiz[current].a;
+
+  if (answers.includes(user)) {
+    document.getElementById("result").innerText = "Correct!";
+    current++;
+    if (current < quiz.length) {
+      setTimeout(() => {
+        document.getElementById("answer").value = "";
+        document.getElementById("result").innerText = "";
+        showQuestion();
+      }, 800);
+    } else {
+      document.getElementById("question").innerText = "🎉 Finished!";
+    }
+  } else {
+    document.getElementById("result").innerText = "Try again!";
+  }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
